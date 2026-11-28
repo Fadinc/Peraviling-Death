@@ -37,6 +37,56 @@
 }
 .title-wrapper:hover .book-info-panel { opacity: 1; visibility: visible; transform: translateX(0); }
 
+/* Интерактивные подсказки для схемы дара */
+.map-clue-ability-cognetive,
+.map-clue-ability-somatic,
+.map-clue-ability-viral {
+    position: absolute;
+    width: 350px;
+    z-index: 20;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+.map-clue-ability-cognetive {
+    top: 50%;
+    left: -200px;
+    transform: translate(0, 40px);
+}
+
+.map-clue-ability-somatic {
+    top: 50%;
+    right: -235px;
+    transform: translate(0, 30px);
+}
+
+.map-clue-ability-viral {
+    bottom: -40px;
+    left: 50%;
+    transform: translate(-50%, 20px);
+}
+
+.clickable-cognitive { cursor: pointer; display: inline-block; transition: all 0.3s ease;}
+.clickable-cognitive:hover { color: #070740; text-shadow: 0 0 30px #2020e1; opacity: 1;}
+.field-cognitive:has(.clickable-cognitive:hover) { border-color: #3232bb; box-shadow: 0 0 10px #2828ea; }
+
+.clickable-somatic { cursor: pointer; display: inline-block; transition: all 0.3s ease;}
+.clickable-somatic:hover { color: #024103; text-shadow: 0 0 30px #11952e; opacity: 1;}
+.field-somatic:has(.clickable-somatic:hover) { border-color: #14a917; box-shadow: 0 0 5px #24d149; }
+
+.clickable-viral { cursor: pointer; display: inline-block; transition: all 0.3s ease;}
+.clickable-viral:hover { color: #570404; text-shadow: 0 0 30px #bf2222; opacity: 1;}
+.field-viral:has(.clickable-viral:hover) { border-color: #f32020; }
+
+.anatomy-map:has(.clickable-cognitive:hover) .map-clue-ability-cognetive,
+.anatomy-map:has(.clickable-somatic:hover)   .map-clue-ability-somatic,
+.anatomy-map:has(.clickable-viral:hover)     .map-clue-ability-viral {
+    visibility: visible;
+    opacity: 1;
+}
+
 /* Общие стили для текстовых блоков и разделов */
 .lane-block { margin-bottom: 4rem; position: relative; }
 .lane-champions-cards { display: flex; flex-wrap: wrap; gap: 2rem; justify-content: center; }
@@ -45,7 +95,9 @@
     text-transform: uppercase; 
     border-bottom: 1px solid #8b0000; 
 }
-.lane-description { color: #888; font-style: italic; margin-bottom: 2rem; font-size: 16px; }
+.lane-description { 
+    color: #888; font-style: italic;
+    margin-bottom: 2rem; font-size: 16px; max-width: 100ch; }
 .anotation { width: 70%; margin: 0 auto; text-align: center; padding-top: 10px; }
 .champions-block { 
     padding: 2rem; max-width: 1200px; 
@@ -62,6 +114,7 @@
     background: rgba(20, 20, 20, 0.9); border-left: 3px solid #8b0000;
     padding: 1.5rem; text-align: left; align-self: flex-start; flex: 1;
 }
+#txt-map { position: absolute; z-index: 100; left: 40%;}
 .map { text-align: center; }
 .map_and_descr { display: flex; justify-content: space-between;}
 .anatomy-map { position: relative; left: 20%; width: 400px; height: 400px;}
@@ -69,7 +122,6 @@
     position: absolute; border-radius: 50%;
     top: 50%; left: 50%; transform: translate(-50%, -50%);
     display: flex; align-items: center; justify-content: center;
-    opacity: 0.6;
 }
 .field-classic { width: 380px; height: 380px; z-index: 1; border: 1px dashed #444;}
 .field-cognitive { 
@@ -92,10 +144,10 @@
 .field-label {
     position: absolute; 
     font-size: 0.8rem; text-align: center;
-    white-space: nowrap; pointer-events: none;
+    white-space: nowrap; opacity: 0.6
 }
 .field-viral .field-label { bottom: -40px; color: #ff5555; font-size: 16px;}
-.field-somatic .field-label { right: -155px; color: #88ff88; font-size: 16px; text-align: left;}
+.field-somatic .field-label { right: -170px; color: #88ff88; font-size: 16px; text-align: left;}
 .field-cognitive .field-label { left: -190px; color: #6f6fda; font-size: 16px; text-align: right;}
 
 /* Стили для диалогового окна карточек */
@@ -117,13 +169,13 @@
 .modal-with-text{ display:flex!important; flex-direction:row}
 .modal-content-split{ display:flex; height:100%; width:100%; box-sizing:border-box}
 .modal-image-wrap{
-    flex:1.2;background:#000; display:flex; 
+    flex:0 0 auto; background:#000; display:flex; 
     align-items:center; justify-content:center;
     overflow:hidden; position:relative; height:100%
 }
-#info-modal-img{ width:100%!important; height:100%!important; object-fit:contain!important}
+#info-modal-img{ width:auto!important; height:100%!important; max-width:none!important; object-fit:contain!important}
 .modal-text-panel{
-    flex:1;padding:2rem; overflow-y:auto; 
+    flex:1 1 auto; min-width:0; padding:2rem; overflow-y:auto; 
     border-left:1px solid #333; background:rgba(20,20,20,.5);
     height:100%; box-sizing:border-box
 }
