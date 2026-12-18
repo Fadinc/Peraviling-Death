@@ -13,7 +13,7 @@
     transition: color 0.3s ease-in-out; 
 }
 .side-panel-trigger:hover h3 { color: #8b0000; }
-.side-panel-trigger h3 { margin: 0; font-weight: bold; color: #ffffff;}
+.side-panel-trigger h3 { margin: 0; font-weight: bold; color: #ffffff; font-family: 'pierrot'; font-size: 1.3rem; letter-spacing: 1px;}
 .side-panel-trigger:focus-visible { outline: 2px solid rgba(139, 0, 0, 0.5); outline-offset: 4px; }
 
 /* Карточки контента (герои, дары, технологии) */
@@ -71,10 +71,10 @@
     font-size: 1.4rem; letter-spacing: 3px; text-transform: uppercase; 
     margin-bottom: 3rem; border-bottom: 1px solid #333; padding-bottom: 1rem; 
 }
-.side-panel-nav { display: flex; flex-direction: column; gap: 0.5rem; }
+.side-panel-nav { display: flex; flex-direction: column; gap: 0.5rem;}
 .side-panel-link { 
     color: #aaa; 
-    font-size: 1.1rem; padding: 1rem 0; 
+    font-size: 1.3rem; padding: 1rem 0; 
     border-bottom: 1px solid #1a1a1a; 
     transition: all 0.3s ease; 
     display: flex; align-items: center; gap: 0.8rem; 

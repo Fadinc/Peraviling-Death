@@ -5,10 +5,23 @@ html { scroll-behavior: smooth; scroll-padding-top: 100px; }
 body { 
     margin: 0;
     background-color: #000000; color: #e0e0e0; 
-    font-family: 'Georgia', 'Times New Roman', serif; 
+    text-decoration: none; font-family: 'Gungsuh'; font-size: 1.2rem; line-height: 1.1;
 }
-a { text-decoration: none; color: inherit; }
+a { text-decoration: none; color: inherit; font-family: 'pierrot'; font-size: 1.3rem; letter-spacing: 1px; }
 * { box-sizing: border-box; }
+@font-face {
+  font-family: 'Title_Lombardina_Initial';
+  src: url('../fonts/Lombardina\ Initial\ Two.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+    font-family: 'pierrot';
+    src: url('../fonts/pierrot.ttf') format('truetype');
+    font-style: normal;
+    font-display: swap;
+}
 
 /* Фиксированная шапка сайта */
 header { 
@@ -23,7 +36,7 @@ header {
 }
 .logo-block { display: flex; align-items: center; gap: 1rem; }
 .logo-icon { height: 60px; object-fit: contain; }
-.main-title { font-size: 1.5rem; color: #ffffff; }
+.main-title { color: #ffffff;  font-family: 'pierrot'; font-size: 2rem; }
 .menu-block { display: flex; gap: 2rem; align-items: center; }
 
 /* Цветовые акценты */

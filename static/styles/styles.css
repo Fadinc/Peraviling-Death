@@ -8,6 +8,7 @@
     object-fit: cover; z-index: -1; 
     filter: grayscale(80%) contrast(1.2); 
 }
+.video-description { font-family: 'pierrot'; font-size: 1.5rem; letter-spacing: 1px;}
 .text-top-left { 
     position: absolute; 
     top: 40%; left: 5%; z-index: 2; 
@@ -24,7 +25,8 @@
 }
 
 /* Интерактивный заголовок и информационная панель */
-.clickable-title { cursor: pointer; display: inline-block; transition: all 0.3s ease; }
+.clickable-title { cursor: pointer; display: inline-block; transition: all 0.3s ease; 
+    font-family: 'Title_Lombardina_Initial'; font-size: 9rem !important; line-height: 0.7;}
 .clickable-title:hover { color: #ff3333; text-shadow: 0 0 30px rgba(139, 0, 0, 0.8); }
 .info-icon { font-size: 2rem; vertical-align: middle; }
 .book-info-panel { 
